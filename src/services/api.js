@@ -1,4 +1,5 @@
-const baseUrl = (import.meta.env.VITE_API_URL || 'http://localhost:5000/api').replace(/\/$/, '');
+const backendUrl = (import.meta.env.VITE_API_URL?.trim() || 'http://localhost:5000').replace(/\/+$/, '');
+const baseUrl = backendUrl.endsWith('/api') ? backendUrl : backendUrl + '/api';
 export const tokenKey = 'fitclass-session';
 
 export async function api(path, { method = 'GET', body, signal } = {}) {
